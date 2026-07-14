@@ -5,7 +5,7 @@ lumera-landing/out/
 
 # Environment & secrets
 lumera-landing/.env*
-!.env.example
+!lumera-landing/.env.example
 
 # OS & logs
 .DS_Store
