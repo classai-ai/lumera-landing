@@ -1,0 +1,17 @@
+# Dependencies & build
+lumera-landing/node_modules/
+lumera-landing/.next/
+lumera-landing/out/
+
+# Environment & secrets
+lumera-landing/.env*
+!.env.example
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.idea/
+.vscode/

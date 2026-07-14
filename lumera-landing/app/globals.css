@@ -1,0 +1,50 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import "tailwindcss";
+
+:root {
+  --warm-white: #f7f5f2;
+  --black: #181818;
+  --gold: #c8a86b;
+  --olive: #7a8368;
+  --background: var(--warm-white);
+  --foreground: var(--black);
+}
+
+@theme inline {
+  --color-warm-white: var(--warm-white);
+  --color-black: var(--black);
+  --color-gold: var(--gold);
+  --color-olive: var(--olive);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Pretendard", system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
