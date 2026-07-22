@@ -1,4 +1,5 @@
 import { isValidEmail } from "@/lib/utils";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
 
 type ContactPayload = {
@@ -10,15 +11,6 @@ type ContactPayload = {
 };
 
 export async function POST(request: Request) {
-  const gasUrl = process.env.GAS_URL;
-
-  if (!gasUrl) {
-    return NextResponse.json(
-      { success: false, message: "서버 설정이 완료되지 않았습니다." },
-      { status: 500 },
-    );
-  }
-
   let body: ContactPayload;
 
   try {
@@ -65,36 +57,27 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch(gasUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, company, email, message, agreed }),
-      redirect: "follow",
+    const supabase = createAdminClient();
+    const { error } = await supabase.from("contacts").insert({
+      name,
+      company,
+      email,
+      message,
+      agreed,
+      status: "NEW",
     });
 
-    const text = await response.text();
-    let result: { success?: boolean; message?: string } = {};
-
-    try {
-      result = JSON.parse(text);
-    } catch {
-      if (!response.ok) {
-        throw new Error("Google Sheets 저장에 실패했습니다.");
-      }
-    }
-
-    if (result.success === false) {
-      const message = result.message ?? "저장에 실패했습니다.";
-      const hint = message.includes("appendRow")
-        ? "Google Sheets 탭 이름이 Apps Script의 SHEET_NAME과 일치하는지 확인해 주세요."
-        : message;
-
-      return NextResponse.json({ success: false, message: hint }, { status: 502 });
+    if (error) {
+      console.error("Supabase insert error:", error);
+      return NextResponse.json(
+        { success: false, message: "저장에 실패했습니다." },
+        { status: 502 },
+      );
     }
 
     return NextResponse.json({
       success: true,
-      message: result.message ?? "문의가 접수되었습니다.",
+      message: "문의가 접수되었습니다.",
     });
   } catch (error) {
     console.error("Contact API error:", error);
